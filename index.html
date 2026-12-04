@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma Vui Vẻ – Học Figma như chơi game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8E7;--ink:#2B2350;--mut:#6b6590;--pu:#7C5CFF;--pk:#FF5C8A;--or:#FF9F1C;--gr:#2EC27E;--bl:#3AA0FF;--card:#fff;--ring:#FF3B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,.bal{font-family:'Baloo 2',Nunito,sans-serif;margin:0;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid #F0E6FF;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--pu);cursor:pointer;text-decoration:none}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{padding:6px 12px;border-radius:99px;background:#F3EEFF;color:var(--pu);font-weight:800;text-decoration:none;font-size:14px}
+.nav a.on{background:var(--pu);color:#fff}
+.xp{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800}
+.bar{width:130px;height:14px;background:#EEE6FF;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pk),var(--or));border-radius:99px;transition:width .5s}
+.lvl{background:var(--or);color:#fff;padding:2px 10px;border-radius:99px;font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+</style>
+<div class="top">
+ <a class="brand" href="#home"><span id="logoM"></span>Figma Vui Vẻ</a>
+ <div class="nav" id="nav"></div>
+ <div class="xp"><span class="lvl" id="lvl"></span><div class="bar"><i id="xpbar"></i></div><span id="xpt">⭐ 0</span></div>
+</div>
+<main id="app"></main>
+<div id="toast" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99"></div>
+
+<style>
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#7C5CFF,#FF5C8A);color:#fff;border-radius:28px;padding:20px 24px;margin-bottom:18px;flex-wrap:wrap}
+.hero h1{font-size:clamp(26px,4vw,40px)}
+.hero p{margin:6px 0 12px;font-size:17px;max-width:620px}
+.cta{background:#fff;color:var(--pu);border:0;border-radius:99px;padding:10px 22px;font-weight:800;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.2);text-decoration:none;display:inline-block}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.isl{background:#fff;border-radius:24px;padding:14px;border:3px solid var(--c);box-shadow:0 6px 0 var(--c);position:relative}
+.isl .ic{font-size:38px}
+.isl h3{font-size:19px;margin:4px 0 2px}
+.isl p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.pbar{height:10px;background:#F0ECFA;border-radius:99px;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:var(--c)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:4px 10px;border-radius:99px;background:#F3EEFF;color:var(--pu);font-weight:800;font-size:13px;text-decoration:none}
+.chip.ok{background:#D9F7E8;color:#128a52}
+.num{position:absolute;top:-12px;right:-6px;background:var(--c);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800}
+.sub{font-size:20px;margin:18px 0 8px}
+</style>
+<style>
+.lesson{display:grid;gap:14px}
+@media(min-width:1100px){.lesson{grid-template-columns:380px 1fr;align-items:start}.lleft{position:sticky;top:76px}}
+.crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:800;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:5px;margin-left:auto}
+.dots a{width:26px;height:26px;border-radius:50%;background:#EEE6FF;color:var(--pu);display:grid;place-items:center;font-size:12px;font-weight:800;text-decoration:none}
+.dots a.on{background:var(--pu);color:#fff}.dots a.ok{background:var(--gr);color:#fff}
+.say{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.bub{background:#fff;border:3px solid #E7DDFF;border-radius:20px;padding:12px 14px;position:relative;flex:1}
+.bub h2{font-size:22px;color:var(--pu);margin-bottom:4px}
+.card{background:#fff;border-radius:20px;border:3px solid #EFE7FF;padding:12px 14px;margin:10px 0}
+.card h4{margin:0 0 6px;font-family:'Baloo 2';font-size:17px}
+.how{list-style:none;padding:0;margin:0}
+.how li{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:12px;font-weight:700;opacity:.55}
+.how li b.n{flex:none;width:26px;height:26px;border-radius:50%;background:#EEE6FF;color:var(--pu);display:grid;place-items:center;font-size:13px}
+.how li.cur{opacity:1;background:#FFF1F5}.how li.cur b.n{background:var(--ring);color:#fff}
+.how li.dn{opacity:1}.how li.dn b.n{background:var(--gr);color:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.k{background:#2B2350;color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:800}
+.k small{font-weight:600;opacity:.8;margin-left:4px}
+.tip{background:#FFF7D6;border:3px dashed #FFD35C;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:15px;background:var(--pu);color:#fff;box-shadow:0 4px 0 #5238c4;text-decoration:none;display:inline-block}
+.b.g{background:#EEE6FF;color:var(--pu);box-shadow:0 4px 0 #d3c5ff}
+.b.ok{background:var(--gr);box-shadow:0 4px 0 #1c8f5e}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.stagebar{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.stagebar small{color:var(--mut);font-weight:700}
+.stage{position:relative;overflow:hidden;border-radius:18px;border:4px solid #2B2350;background:#ddd;width:100%;box-shadow:0 8px 0 rgba(43,35,80,.2)}
+#info{margin-top:8px;min-height:44px;background:#fff;border-radius:14px;border:3px solid #E7DDFF;padding:8px 12px;font-size:14px}
+.outc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.outc .pane{background:#EDEDED;border-radius:14px;overflow:hidden;border:3px solid #E0E0E0;aspect-ratio:5/6;display:grid;place-items:center}
+.outc .pane svg{width:100%;height:100%}
+.outc .lab{font-weight:800;font-size:12px;color:var(--mut);text-align:center;margin-bottom:4px}
+.arr{font-size:30px;color:var(--pk)}
+.mkbox{width:100%;height:100%;display:grid;place-items:center;background:#fff;font-size:13px}
+.cap{text-align:center;font-weight:800;margin-top:8px;color:var(--pu)}
+.win{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.win span{position:absolute;top:-30px;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.9}}
+.q{background:#fff;border-radius:22px;border:3px solid #E7DDFF;padding:16px;max-width:760px;margin:12px auto}
+.q h3{font-size:22px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;border:3px solid #E7DDFF;background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:16px}
+.opt:hover{border-color:var(--pu)}
+.opt.right{border-color:var(--gr);background:#E6FAF0}.opt.wrong{border-color:var(--pk);background:#FFE9EF}
+.exgrid{display:grid;gap:14px}@media(min-width:900px){.exgrid{grid-template-columns:1fr 1fr}}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#fff;border:3px solid #EFE7FF;border-radius:14px;margin:6px 0;font-weight:700}
+.ck input{width:22px;height:22px;accent-color:var(--gr)}
+.kt{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
+.kt td{padding:6px 12px;border-bottom:1px solid #F0E6FF}.kt td:first-child{width:46%}
+</style>
+<style>
+/* ===== Mô phỏng giao diện Figma (1180x700) ===== */
+.fig{position:absolute;left:0;top:0;width:1180px;height:700px;transform-origin:0 0;background:#fff;font:12px/1.35 Inter,system-ui,sans-serif;color:#222;transition:transform .45s;user-select:none}
+.fig *{box-sizing:border-box}
+.fig [data-t]{cursor:pointer}
+.fig [data-t]:hover{outline:1px dashed #9a7bff;outline-offset:1px}
+.fig svg.ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#ring{position:absolute;z-index:60;border:4px solid var(--ring);border-radius:12px;pointer-events:none;display:none;box-shadow:0 0 0 4px rgba(255,59,107,.25);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,59,107,.12);transform:scale(1.03)}}
+#ringlab{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ring);color:#fff;font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:99px;pointer-events:none}
+#ringlab.up{bottom:calc(100% + 8px)}#ringlab.dn{top:calc(100% + 8px)}
+.lp{position:absolute;left:0;top:0;width:240px;height:700px;border-right:1px solid #e5e5e5;background:#fff}
+.lp-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eee}
+.logo{width:26px;height:26px;border-radius:6px;background:#222;color:#fff;display:grid;place-items:center}
+.fname{font-weight:600;font-size:13px}
+.lp-tabs{display:flex;gap:2px;padding:6px 10px;border-bottom:1px solid #eee}
+.lp-tabs span{padding:4px 10px;border-radius:5px;font-weight:600;color:#777}
+.lp-tabs span.on{background:#f0f0f0;color:#111}
+.lp-body{display:none;padding:8px 6px}
+.lp-body.on{display:block}
+.sh0{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-weight:700;font-size:11px;color:#333}
+.pg{padding:5px 8px;border-radius:5px}.pg.on{background:#e6f2ff}
+.ly{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;height:26px}
+.ly.on{background:#cce8ff}.ly .ico{width:14px;color:#777;text-align:center}
+.ly .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly .rg{display:flex;gap:4px;color:#999}
+.cv{position:absolute;left:240px;top:0;width:700px;height:700px;background:#EDEDED;overflow:hidden}
+.cv svg{position:absolute;inset:0;width:700px;height:700px;pointer-events:none}
+.tbar{position:absolute;left:408px;top:632px;width:364px;height:44px;background:#1e1e1e;border-radius:12px;display:flex;align-items:center;justify-content:space-around;padding:0 6px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:5}
+.tbar .t{width:40px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;position:relative}
+.tbar .t.on{background:#0d99ff}
+.tbar .t svg.ic{width:17px;height:17px}
+.tbar .t i{position:absolute;right:3px;bottom:3px;font-size:7px;font-style:normal;opacity:.7}
+.dev{position:absolute;left:830px;top:644px;z-index:5;background:#1e1e1e;color:#fff;border-radius:99px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-weight:600}
+.dev b{width:26px;height:14px;border-radius:99px;background:#555;position:relative}.dev b:after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.rp{position:absolute;left:940px;top:0;width:240px;height:700px;border-left:1px solid #e5e5e5;background:#fff;overflow:hidden}
+.rp-top{display:flex;align-items:center;gap:5px;padding:8px 8px;border-bottom:1px solid #eee;justify-content:flex-end}
+.avs i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ff9f1c;color:#fff;font-style:normal;font-weight:700;font-size:10px;margin-left:-5px;border:2px solid #fff}
+.avs i+i{background:#7c5cff}
+.ibtn{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:#f3f3f3}
+.share{background:#0d99ff;color:#fff;font-weight:600;padding:5px 10px;border-radius:6px}
+.zoomb{font-weight:600;padding:5px 6px;border-radius:5px;background:#f3f3f3}
+.rp-tabs{display:flex;gap:14px;padding:0 12px;border-bottom:1px solid #eee}
+.rp-tabs span{padding:9px 0;font-weight:600;color:#888}.rp-tabs span.on{color:#111;border-bottom:2px solid #111}
+.sec{padding:7px 12px;border-bottom:1px solid #eee}
+.sec .sh{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:11px;margin-bottom:4px}
+.sec .sh .ac{display:flex;gap:6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:3px 0}
+.in{background:#f5f5f5;border-radius:5px;padding:4px 7px;display:flex;gap:6px;align-items:center;min-height:24px}
+.in em{font-style:normal;color:#999}
+.alg{display:flex;justify-content:space-between;color:#555}
+.alg span{width:28px;height:24px;display:grid;place-items:center;border-radius:5px}
+.sw{width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.15);flex:none}
+.btn2{background:#f0f0f0;border-radius:6px;padding:5px 8px;text-align:center;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:#f0f0f0;border-radius:99px}
+.rb{display:none}.rb.on{display:block}
+.ov{position:absolute;z-index:40;background:#2c2c2c;color:#eee;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.4);padding:6px;display:none;font-size:12px}
+.ov .it{display:flex;justify-content:space-between;gap:16px;padding:6px 10px;border-radius:6px}
+.ov .it:hover{background:#0d99ff}
+.ov.l{background:#fff;color:#222}.ov.l .it:hover{background:#e6f2ff}
+.ov h5{margin:2px 8px 6px;font-size:11px;color:#999;font-weight:600}
+.cpal{display:flex;gap:6px;padding:6px 8px}.cpal i{width:20px;height:20px;border-radius:50%;display:block}
+.hm-side{position:absolute;left:0;top:0;width:220px;height:700px;background:#f7f7f7;border-right:1px solid #e5e5e5;padding:14px}
+.hm-side div{padding:8px 10px;border-radius:6px;font-weight:600}
+.hm-side div.on{background:#e8e8e8}
+.hm-main{position:absolute;left:220px;top:0;right:0;height:700px;padding:16px 28px}
+.hm-top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.hm-search{flex:1;background:#f0f0f0;border-radius:8px;padding:9px 14px;color:#888}
+.hm-create{background:#0d99ff;color:#fff;font-weight:600;padding:8px 16px;border-radius:8px;font-size:13px}
+.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hm-grid div{height:150px;border-radius:10px;background:linear-gradient(135deg,#eee,#ddd);padding:10px;color:#666}
+.mk-l{position:absolute;left:0;top:0;width:360px;height:700px;border-right:1px solid #e5e5e5;background:#fafafa;display:flex;flex-direction:column}
+.mk-h{padding:12px 16px;font-weight:700;font-size:14px;border-bottom:1px solid #eee;background:#fff}
+.mk-msgs{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.msg{padding:8px 12px;border-radius:12px;max-width:85%;font-size:13px}
+.msg.ai{background:#fff;border:1px solid #eee}.msg.me{background:#0d99ff;color:#fff;align-self:flex-end}
+.mk-in{margin:12px;border:1px solid #ccc;border-radius:12px;background:#fff;padding:10px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.mk-txt{color:#888;font-size:13px}.mk-txt.t{color:#222}
+.mk-bar{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.mk-bar span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f0f0f0}
+.mk-bar span[data-t=mk-send]{background:#111;color:#fff}
+.mk-r{position:absolute;left:360px;top:0;right:0;height:700px;background:#eee}
+.mk-tb{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #e5e5e5}
+.mk-tb .sp{flex:1}
+.seg{display:flex;background:#f0f0f0;border-radius:8px;padding:2px}.seg span{padding:4px 12px;border-radius:6px;font-weight:600}.seg .on{background:#fff}
+.mk-tb span.pub{background:#0d99ff;color:#fff;padding:6px 14px;border-radius:8px;font-weight:600}
+.mk-pv{height:calc(100% - 52px);display:grid;place-items:center}
+.mkempty{text-align:center;color:#888;font-size:20px}.mkempty small{font-size:13px}
+.mkapp{width:320px;height:470px;background:#E3F2FF;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-align:center;font-family:'Baloo 2'}
+.mkapp.pink{background:#FFE3EC}.mkh{font-weight:800;font-size:22px;color:#2B2350}
+.mkcard{margin:28px auto;width:230px;height:200px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:34px;font-weight:800;color:#7C5CFF;box-shadow:0 8px 0 rgba(124,92,255,.25)}.mkcard small{font-size:13px;color:#999}
+.mkdots{display:flex;gap:6px;justify-content:center}.mkdots i{width:10px;height:10px;border-radius:50%;background:#7C5CFF;opacity:.4}.mkdots i:first-child{opacity:1}
+.mkbtns{display:flex;gap:10px;justify-content:center;margin-top:20px;font-size:14px}.mkbtns span{background:#fff;padding:8px 14px;border-radius:99px}.mkbtns .p{background:#7C5CFF;color:#fff}
+.vm-t{width:100%;border-collapse:collapse}.vm-t td,.vm-t th{padding:6px 10px;border-bottom:1px solid #444;text-align:left}
+.code{font:11px/1.5 ui-monospace,Menlo,monospace;background:#f5f5f5;padding:8px;border-radius:6px;margin:6px 0;white-space:pre}
+</style>
+
+<script src="lessons.js"></script>
+<script>
+/* ============ Tiện ích ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s);
+function loadP(){try{return JSON.parse(localStorage.getItem("fvv2")||"{}")}catch(e){return {}}}
+let P=Object.assign({xp:0,steps:{},quiz:{},ex:{},ck:{}},loadP());
+function saveP(){try{localStorage.setItem("fvv2",JSON.stringify(P))}catch(e){}}
+function addXP(n){P.xp+=n;saveP();hud();}
+const LEVELS=[[0,"Em bé Pixel"],[100,"Thợ Frame"],[250,"Phù thủy Màu"],[450,"Pháp sư Auto Layout"],[750,"Kiến trúc sư Lego"],[1100,"Siêu sao Thiết kế"]];
+function hud(){let lv=LEVELS[0],nx=null;for(let i=0;i<LEVELS.length;i++){if(P.xp>=LEVELS[i][0]){lv=LEVELS[i];nx=LEVELS[i+1]||null}}
+ $("#lvl").textContent=lv[1];$("#xpt").textContent="⭐ "+P.xp;
+ const pct=nx?Math.round((P.xp-lv[0])/(nx[0]-lv[0])*100):100;$("#xpbar").style.width=pct+"%";}
+function toast(h,ms=2600){const t=$("#toast");t.innerHTML=`<div style="background:#2B2350;color:#fff;padding:10px 18px;border-radius:99px;font-weight:800">${h}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>t.innerHTML="",ms)}
+function confetti(){const w=document.createElement("div");w.className="win";const e=["⭐","🎉","✨","🌈","💜","🍬"];for(let i=0;i<22;i++){const s=document.createElement("span");s.textContent=e[i%e.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.5+"s";w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),2400)}
+const MASCOT=(sz=64)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="44" rx="16" fill="#7C5CFF"/><rect x="6" y="14" width="52" height="44" rx="16" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/><line x1="32" y1="14" x2="32" y2="6" stroke="#7C5CFF" stroke-width="3"/><circle cx="32" cy="6" r="4" fill="#FF9F1C"/><circle cx="22" cy="34" r="6" fill="#fff"/><circle cx="42" cy="34" r="6" fill="#fff"/><circle cx="23" cy="35" r="3" fill="#2B2350"/><circle cx="43" cy="35" r="3" fill="#2B2350"/><path d="M24 46q8 8 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="44" r="4" fill="#FF5C8A" opacity=".7"/><circle cx="50" cy="44" r="4" fill="#FF5C8A" opacity=".7"/></svg>`;
+$("#logoM").innerHTML=MASCOT(34);
+const DEFS=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".3"/></filter><filter id="bl"><feGaussianBlur stdDeviation="22"/></filter><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9AB5"/><stop offset="1" stop-color="#FFB86B"/></linearGradient></defs>`;
+function outHTML(key){if(MK[key])return `<div class="mkbox">${MK[key]}</div>`;const s=SC[key]||SC.blank;return `<svg viewBox="${s.vb||"200 70 300 480"}" preserveAspectRatio="xMidYMid meet">${DEFS}<rect x="-2000" y="-2000" width="5000" height="5000" fill="#EDEDED"/>${s.s}</svg>`}
+function totals(m){return m.steps.length}
+function doneCount(m){return m.steps.filter((_,i)=>P.steps[m.id+"-"+(i+1)]).length}
+
+/* ============ Icon ============ */
+const IC={move:'<path d="M3 2l9 4-4 1.5L6.5 12z" fill="currentColor"/>',frame:'<path d="M5 2v12M11 2v12M2 5h12M2 11h12"/>',shape:'<rect x="2.5" y="3.5" width="11" height="9" rx="1"/>',pen:'<path d="M3 13l1-4 6-6 3 3-6 6zM9 4l3 3"/>',text:'<path d="M3 4V3h10v1M8 3v10M6 13h4"/>',cm:'<path d="M3 3h10v8H8l-3 3v-3H3z"/>',sp:'<path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/>',play:'<path d="M5 3l8 5-8 5z" fill="currentColor"/>',plus:'<path d="M8 3v10M3 8h10"/>',eye:'<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',lock:'<rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/>',grid:'<rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/>',al1:'<path d="M3 2v12M6 4h7v3H6zM6 9h4v3H6z"/>',al2:'<path d="M8 2v12M4 4h8v3H4zM6 9h4v3H6z"/>',al3:'<path d="M13 2v12M3 4h7v3H3zM6 9h4v3H6z"/>',al4:'<path d="M2 3h12M4 6h3v7H4zM9 6h3v4H9z"/>',al5:'<path d="M2 8h12M4 4h3v8H4zM9 6h3v4H9z"/>',al6:'<path d="M2 13h12M4 3h3v7H4zM9 6h3v4H9z"/>',var:'<path d="M8 2.5c2.5 3 4 5 4 7a4 4 0 11-8 0c0-2 1.5-4 4-7z"/>',rad:'<path d="M3 13V8a5 5 0 015-5h5"/>',rot:'<path d="M3 8a5 5 0 109-3M12 2v3H9"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 16 16">${IC[n]||""}</svg>`;
+
+/* ============ Giao diện mô phỏng ============ */
+function figHome(){return `
+<div class="hm-side"><div class="on">🏠 Home</div><div>📝 Drafts</div><div>👥 Teams</div><div>🌐 Community</div></div>
+<div class="hm-main"><div class="hm-top"><div class="hm-search">🔍 Tìm file, dự án…</div><div class="hm-create" data-t="home-create">+ Create</div></div>
+<h2 style="margin-bottom:14px;font-size:20px">Gần đây</h2><div class="hm-grid"><div>Bài vẽ 1</div><div>App bánh dâu</div><div>Logo bé</div><div>Poster</div></div></div>
+<div class="ov l" data-ov="create-menu" style="right:30px;top:62px;width:230px"><h5>Tạo mới</h5>
+<div class="it" data-t="cm-design"><span>🎨 Design file</span></div><div class="it" data-t="cm-board"><span>🗒️ FigJam board</span></div><div class="it" data-t="cm-slides"><span>📊 Slide deck</span></div><div class="it" data-t="cm-make"><span>✨ Make file</span></div></div>`}
+
+function figMake(){return `
+<div class="mk-l" data-t="left-panel"><div class="mk-h">✨ Make · Thẻ học từ</div><div class="mk-msgs" id="mkmsgs"></div>
+<div class="mk-in" data-t="mk-prompt"><div class="mk-txt" id="mktxt"></div><div class="mk-bar"><span data-t="mk-attach">📎</span><span data-t="mk-send">↑</span></div></div></div>
+<div class="mk-r"><div class="mk-tb"><div class="seg"><span class="on" data-t="mk-preview">Preview</span><span data-t="mk-code">Code</span></div><span data-t="mk-point" style="font-weight:600">⌖ Point and edit</span><span class="sp"></span><span data-t="mk-share" style="font-weight:600">Share</span><span class="pub" data-t="mk-publish">Publish</span></div><div class="mk-pv" id="mkpv" data-t="canvas"></div></div>`}
+
+function alignRow(){return ["al1","al2","al3","al4","al5","al6"].map(i=>`<span>${ic(i)}</span>`).join("")}
+function figDesign(){return `
+<div class="lp" data-t="left-panel">
+ <div class="lp-head"><div class="logo" data-t="file-menu">${ic("grid")}</div><div class="fname" data-t="file-name">Bài tập của Bé ▾</div></div>
+ <div class="lp-tabs"><span data-t="tab-file" id="lt-file">File</span><span data-t="tab-assets" id="lt-assets">Assets</span><span data-t="tab-tools" id="lt-tools">Tools</span></div>
+ <div class="lp-body" id="lb-file"><div class="sh0">Pages <span data-t="page-add">${ic("plus")}</span></div>
+  <div class="pg on" data-t="pages">📄 Trang 1</div><div class="pg">📄 Nháp</div>
+  <div class="sh0" style="margin-top:8px">Layers</div><div data-t="layers" id="lylist"></div></div>
+ <div class="lp-body" id="lb-assets"><div class="sh0">Components</div><div class="ly"><span class="ico" style="color:#9747ff">◆</span><span class="nm">Button</span></div><div class="ly"><span class="ico" style="color:#9747ff">◆</span><span class="nm">Card</span></div><div class="sh0">Styles</div><div class="ly"><span class="ico">🎨</span><span class="nm">Colors / Primary</span></div></div>
+ <div class="lp-body" id="lb-tools"><div class="sh0">Shaders & Plugins</div><div class="ly"><span class="ico">🌈</span><span class="nm">Mesh gradient (fill)</span></div><div class="ly"><span class="ico">✨</span><span class="nm">Fractal noise (effect)</span></div></div>
+</div>
+<div class="cv" data-t="canvas"><svg id="cv" viewBox="0 0 700 700"></svg></div>
+<div class="tbar" data-t="toolbar">
+ <span class="t on" data-t="tb-move">${ic("move")}<i>V</i></span><span class="t" data-t="tb-frame">${ic("frame")}<i>F</i></span><span class="t" data-t="tb-shape">${ic("shape")}<i>R</i></span><span class="t" data-t="tb-pen">${ic("pen")}<i>P</i></span><span class="t" data-t="tb-text">${ic("text")}<i>T</i></span><span class="t" data-t="tb-comment">${ic("cm")}<i>C</i></span><span class="t" data-t="tb-actions">${ic("sp")}</span>
+</div>
+<div class="dev" data-t="dev-toggle">Dev Mode <b></b></div>
+<div class="rp" data-t="right-panel">
+ <div class="rp-top"><span class="avs" data-t="avatars"><i>H</i><i>M</i></span><span class="ibtn" data-t="present">${ic("play")}</span><span class="share" data-t="share">Share</span><span class="zoomb" data-t="zoom">100% ▾</span></div>
+ <div class="rp-tabs"><span id="rt-design" data-t="tab-design">Design</span><span id="rt-proto" data-t="tab-proto">Prototype</span></div>
+ <div class="rb" id="rb-design">
+  <div class="sec" data-for="none"><div class="sh">Page</div><div class="in"><span class="sw" style="background:#e5e5e5"></span>E5E5E5</div><div class="btn2" style="margin-top:8px" data-t="var-btn">${ic("var")} Local variables</div><p style="color:#999;margin:8px 0 0">Bé hãy bấm vào một món đồ để chỉnh nhé!</p></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="alg" data-t="align">${alignRow()}</div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Position</div><div class="r2" data-t="pos-xy"><div class="in"><em>X</em>270</div><div class="in"><em>Y</em>130</div></div><div class="r2"><div class="in" data-t="rotation"><em>${ic("rot")}</em>0°</div><div class="in"><em>${ic("rad")}</em>0</div></div><div class="r2" data-t="size-wh"><div class="in"><em>W</em>160</div><div class="in"><em>H</em>100</div></div></div>
+  <div class="sec" data-for="comp"><div class="sh">Properties <span data-t="comp-var">${ic("plus")}</span></div><div class="pill">State ▾ Primary</div></div>
+  <div class="sec" data-for="frame multi comp"><div class="sh">Auto layout <span data-t="autolayout">${ic("plus")}</span></div><div class="in" data-t="clip"><em>☐</em>Clip content</div></div>
+  <div class="sec" data-for="al"><div class="sh">Auto layout</div><div class="r2"><div class="in" data-t="al-dir">→ ↓ ← ↑</div><div class="in" data-t="al-gap"><em>Gap</em>16</div></div><div class="r2"><div class="in" data-t="al-pad"><em>Pad</em>16</div><div class="in" data-t="al-resize"><em>W</em>Hug ▾</div></div></div>
+  <div class="sec" data-for="rect text"><div class="sh">Constraints</div><div class="in" data-t="constraints">Left · Top</div></div>
+  <div class="sec" data-for="text"><div class="sh">Typography</div><div class="in" data-t="font-family">Inter ▾</div><div class="r2"><div class="in" data-t="font-size"><em>Aa</em><span id="fs">14</span></div><div class="in" data-t="line-height"><em>≡</em>Auto</div></div><div class="in" data-t="text-align">☰ Left</div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Appearance</div><div class="r2"><div class="in" data-t="opacity"><em>◐</em>100%</div><div class="in" data-t="radius"><em>${ic("rad")}</em><span id="rd">0</span></div></div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Fill <span class="ac"><span data-t="fill-var">${ic("var")}</span><span data-t="fill-add">${ic("plus")}</span></span></div><div class="in"><span class="sw" id="fsw" data-t="fill-swatch" style="background:#D9D9D9"></span><span data-t="fill-hex" id="fhex">D9D9D9</span></div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Stroke <span data-t="stroke-add">${ic("plus")}</span></div><div class="in" id="strow" style="display:none"><span class="sw" style="background:#7C5CFF"></span>7C5CFF · 6</div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Effects <span data-t="effects-add">${ic("plus")}</span></div><div class="in" id="fxrow" style="display:none"></div></div>
+  <div class="sec" data-for="rect frame text multi al comp"><div class="sh">Export <span data-t="export-add">${ic("plus")}</span></div></div>
+ </div>
+ <div class="rb" id="rb-proto"><div class="sec"><div class="sh">Flow starting point</div><div class="in">▶ Flow 1</div></div><div class="sec"><div class="sh">Interactions <span data-t="pr-add">${ic("plus")}</span></div><div class="in">On click → Navigate to Chi tiết</div></div><div class="sec"><div class="sh">Device</div><div class="in">iPhone 15</div></div></div>
+ <div class="rb" id="rb-dev"><div class="sec"><div class="sh">Inspect</div><div class="code">width: 200px;\nheight: 400px;\nborder-radius: 20px;\nbackground: #FFF3D6;</div><div class="btn2">Copy CSS</div></div></div>
+</div>
+<div class="ov" data-ov="zoommenu" style="left:848px;top:40px;width:200px"><div class="it" data-t="zm-in"><span>Zoom in</span><span>⌘ +</span></div><div class="it" data-t="zoom-fit"><span>Zoom to fit</span><span>⇧ 1</span></div><div class="it" data-t="zoom-100"><span>Zoom to 100%</span><span>⇧ 0</span></div></div>
+<div class="ov l" data-ov="share-modal" style="left:380px;top:170px;width:440px;padding:18px"><h3 style="font-size:18px;margin-bottom:10px">Chia sẻ file này</h3><div class="in" style="padding:9px">Thêm email để mời bạn…</div><div class="r2" style="margin-top:14px"><div class="in">Anyone with link ▾ · Can view</div><div class="btn2" data-t="sh-copy" style="background:#0d99ff;color:#fff">🔗 Copy link</div></div></div>
+<div class="ov" data-ov="frame-presets" style="left:960px;top:96px;width:200px"><h5>Frame</h5><div class="it" data-t="fm-phone"><span>📱 Phone</span><span>390×844</span></div><div class="it" data-t="fm-desktop"><span>🖥 Desktop</span><span>1440×1024</span></div></div>
+<div class="ov" data-ov="shape-menu" style="left:530px;top:466px;width:200px"><div class="it" data-t="sh-rect"><span>▭ Rectangle</span><span>R</span></div><div class="it" data-t="sh-line"><span>╱ Line</span><span>L</span></div><div class="it" data-t="sh-ellipse"><span>◯ Ellipse</span><span>O</span></div><div class="it" data-t="sh-star"><span>★ Star</span></div><div class="it" data-t="sh-img"><span>🖼 Image/video</span></div></div>
+<div class="ov l" data-ov="colorpick" style="left:704px;top:330px;width:226px;padding:8px"><div class="in" data-t="cp-type" style="margin-bottom:6px">Solid ▾</div><div style="height:90px;border-radius:8px;background:linear-gradient(to right,#fff,#ff5c8a);margin-bottom:6px"></div><div class="in" data-t="cp-hex"><em>Hex</em>FF5C8A</div><div class="cpal"><i style="background:#FF5C8A" data-t="cp-pink"></i><i style="background:#7C5CFF"></i><i style="background:#3AA0FF"></i><i style="background:#2EC27E"></i><i style="background:#FF9F1C"></i></div></div>
+<div class="ov" data-ov="cptypes" style="left:704px;top:360px;width:160px"><div class="it"><span>Solid</span></div><div class="it"><span>Gradient</span></div><div class="it"><span>Image</span></div><div class="it"><span>Video</span></div><div class="it" data-t="cp-shader"><span>✨ Shader</span></div></div>
+<div class="ov" data-ov="fx-menu" style="left:742px;top:430px;width:190px"><h5>Effects</h5><div class="it" data-t="fx-shadow"><span>Drop shadow</span></div><div class="it"><span>Inner shadow</span></div><div class="it" data-t="fx-blur"><span>Layer blur</span></div><div class="it" data-t="fx-3d"><span>3D transform</span></div><div class="it" data-t="fx-persp"><span>Perspective</span></div></div>
+<div class="ov" data-ov="ctx" style="left:420px;top:210px;width:210px"><div class="it" data-t="ctx-group"><span>Group selection</span><span>⌘G</span></div><div class="it"><span>Frame selection</span><span>⌘⌥G</span></div><div class="it" data-t="ctx-al"><span>Add auto layout</span><span>⇧A</span></div><div class="it" data-t="ctx-comp"><span>Create component</span><span>⌘⌥K</span></div><div class="it" data-t="ctx-mask"><span>Use as mask</span><span>⌘⌥M</span></div></div>
+<div class="ov" data-ov="proto-pop" style="left:700px;top:150px;width:230px;padding:10px"><h5>Interaction</h5><div class="in" data-t="pr-trigger" style="margin:4px 0">On click ▾</div><div class="in" data-t="pr-action" style="margin:4px 0">Navigate to ▾ Chi tiết</div><div class="in" data-t="pr-anim" style="margin:4px 0">Smart animate ▾</div></div>
+<div class="ov" data-ov="var-modal" style="left:280px;top:110px;width:620px;padding:14px"><h3 style="color:#fff;font-size:16px;margin-bottom:8px">Local variables</h3><table class="vm-t"><tr><th>Tên</th><th>Light</th><th class="vm-d">Dark</th><th><span data-t="var-mode" class="pill" style="background:#444">+ Mode</span></th></tr><tr><td>bg</td><td>⬜ FFFFFF</td><td class="vm-d">⬛ 1E1E2E</td><td></td></tr><tr><td>primary</td><td>🟪 7C5CFF</td><td class="vm-d">🟪 B79CFF</td><td></td></tr></table></div>`}
+
+const SEC_DEF={rect:1,frame:1,text:1,multi:1,al:1,comp:1,none:1};
+const HEXMAP={pink:"FF5C8A",stroke:"FF5C8A",round:"FF5C8A",shadow:"FF5C8A",typoA:"7C5CFF",typoB:"999999",shader1:"Shader",compRed:"FF5C8A",comp:"7C5CFF"};
+const FXMAP={shadow:"Drop shadow",td1:"3D transform",td2:"Perspective 800"};
+const DEF_S={ui:"design",scene:"blank",ov:null,rt:"design",lt:"file",sel:"none",chat:0,dark:0};
+let S={...DEF_S},fig=null,stage=null,cur=null,mode="lesson",zoomOn=false;
+
+function patchS(p){const had=p&&p.sel!==undefined;Object.assign(S,p||{});if(p&&p.scene&&!had&&SC[p.scene])S.sel=SC[p.scene].sel}
+function mountFig(){fig.dataset.ui=S.ui;fig.innerHTML=(S.ui==="home"?figHome():S.ui==="make"?figMake():figDesign())+'<div id="ring"><div id="ringlab"></div></div>';fig.dataset.mounted=S.ui}
+function applyS(){
+ if(fig.dataset.mounted!==S.ui)mountFig();
+ fig.querySelectorAll(".ov").forEach(o=>o.style.display=o.dataset.ov===S.ov?"block":"none");
+ if(S.ui==="design"){
+  const sc=SC[S.scene]||SC.blank;
+  $("#cv",fig).innerHTML=DEFS+sc.s;
+  $("#lylist",fig).innerHTML=sc.L.map(l=>`<div class="ly ${l[3]?"on":""}" style="padding-left:${8+l[0]*14}px"><span class="ico">${l[2]==="f"?"#":l[2]==="t"?"T":l[2]==="e"?"○":l[2]==="s"?"★":l[2]==="c"?"◆":l[2]==="k"?"◆":l[2]==="i"?"◇":l[2]==="a"?"⇅":l[2]==="g"?"▤":"▭"}</span><span class="nm">${l[1]}</span><span class="rg"><span data-t="layer-lock">${ic("lock")}</span><span data-t="layer-eye">${ic("eye")}</span></span></div>`).join("");
+  ["file","assets","tools"].forEach(k=>{$("#lt-"+k,fig).classList.toggle("on",S.lt===k);$("#lb-"+k,fig).classList.toggle("on",S.lt===k)});
+  const rt=S.rt;["design","proto"].forEach(k=>$("#rt-"+k,fig).classList.toggle("on",rt===k||(rt==="dev"&&k==="design")));
+  ["design","proto","dev"].forEach(k=>$("#rb-"+k,fig).classList.toggle("on",rt===k));
+  fig.querySelectorAll("#rb-design .sec").forEach(s=>{const f=(s.dataset.for||"").split(" ");s.style.display=f.includes(S.sel)?"block":"none"});
+  $("#fhex",fig).textContent=HEXMAP[S.scene]||"D9D9D9";$("#fsw",fig).style.background=HEXMAP[S.scene]&&HEXMAP[S.scene]!=="Shader"?"#"+HEXMAP[S.scene]:(HEXMAP[S.scene]==="Shader"?"linear-gradient(135deg,#FF5C8A,#3AA0FF)":"#D9D9D9");
+  $("#strow",fig).style.display=(S.scene==="stroke"||S.scene==="round")?"flex":"none";
+  const fx=$("#fxrow",fig);fx.style.display=FXMAP[S.scene]?"flex":"none";fx.textContent=FXMAP[S.scene]||"";
+  $("#rd",fig).textContent=(S.scene==="round"||S.scene==="shadow")?"28":"0";
+  $("#fs",fig).textContent=S.scene==="typoA"?"44":"14";
+  fig.querySelectorAll(".vm-d").forEach(e=>e.style.display=S.dark?"":"none");
+ }
+ if(S.ui==="make"){
+  const m=$("#mkmsgs",fig),c=S.chat,ai=t=>`<div class="msg ai">${t}</div>`,me=t=>`<div class="msg me">${t}</div>`;
+  m.innerHTML=ai("Chào bé! 👋 Bé muốn làm app gì hôm nay?")+(c>=2?me("Làm app thẻ học từ vựng cho trẻ em, nền xanh nhạt, bấm vào thẻ thì lật sang nghĩa tiếng Việt"):"")+(c===2?ai("⏳ Đang dựng app…"):"")+(c>=3?ai("Xong rồi! ✨ Bé xem Preview bên phải nhé."):"");
+  const t=$("#mktxt",fig);t.className="mk-txt"+(c===1?" t":"");t.textContent=c===1?"Làm app thẻ học từ vựng cho trẻ em, nền xanh nhạt, bấm vào thẻ thì lật…":"Mô tả điều bạn muốn xây…";
+  $("#mkpv",fig).innerHTML=MK[S.scene]||MK.mk0;
+ }
+ placeRing();
+}
+function rr(el){let x=0,y=0,e=el;while(e&&e!==fig){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+function findT(id){const all=fig.querySelectorAll(`[data-t="${id}"]`);for(const e of all){if(e.offsetParent!==null||e.offsetWidth>0)return e}return null}
+let ringMiss=false;
+function placeRing(){const ring=$("#ring",fig);if(!ring)return;
+ const step=cur&&cur.step,i=cur&&cur.i;if(mode!=="lesson"||!step||i>=step.clicks.length){ring.style.display="none";fitView(null);return}
+ const id=step.clicks[i][0],el=findT(id);ringMiss=!el;
+ if(!el){ring.style.display="none";fitView(null);return}
+ const r=rr(el);ring.style.display="block";const pad=4;
+ ring.style.left=(r.x-pad)+"px";ring.style.top=(r.y-pad)+"px";ring.style.width=(r.w+2*pad)+"px";ring.style.height=(r.h+2*pad)+"px";
+ const lab=$("#ringlab",fig);lab.textContent=(i+1)+") "+(BTN[id]?BTN[id][0]:id);lab.className=r.y>90?"up":"dn";
+ fitView(r);}
+function fitView(r){if(!stage)return;const W=stage.clientWidth,s=W/1180;let sc=s,tx=0,ty=0;
+ if(zoomOn&&r){sc=s*2.1;let cx=(r.x+r.w/2)*sc,cy=(r.y+r.h/2)*sc;tx=W/2-cx;ty=stage.clientHeight/2-cy;tx=Math.min(0,Math.max(W-1180*sc,tx));ty=Math.min(0,Math.max(stage.clientHeight-700*sc,ty))}
+ fig.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`}
+function sizeStage(){if(!stage)return;stage.style.height=(stage.clientWidth*700/1180)+"px";placeRing()}
+window.addEventListener("resize",sizeStage);
+
+/* ============ Router / Views ============ */
+function route(){const h=(location.hash||"#home").slice(1);return h}
+function nav(){const h=route();const items=[["home","🗺️ Bản đồ"],["explore","🔎 Nút nào làm gì"],["keys","⌨️ Phím tắt"],["final","🏆 Dự án cuối"]];
+ $("#nav").innerHTML=items.map(([k,t])=>`<a href="#${k}" class="${h===k||(k==="home"&&/^m\d/.test(h))?"on":""}">${t}</a>`).join("")}
+function render(){nav();hud();const h=route(),app=$("#app");fig=null;stage=null;cur=null;
+ let m;
+ if(h==="home")vHome(app);else if(h==="explore")vExplore(app);else if(h==="keys")vKeys(app);else if(h==="final")vFinal(app);
+ else if((m=h.match(/^(m\d+)-(\d+)$/)))vLesson(app,m[1],+m[2]);
+ else if((m=h.match(/^(m\d+)-quiz$/)))vQuiz(app,m[1]);
+ else if((m=h.match(/^(m\d+)-ex$/)))vEx(app,m[1]);
+ else vHome(app);
+ window.scrollTo(0,0)}
+window.addEventListener("hashchange",render);
+
+function vHome(app){
+ const tot=MODS.reduce((a,m)=>a+m.steps.length,0),dn=MODS.reduce((a,m)=>a+doneCount(m),0);
+ app.innerHTML=`<div class="hero">${MASCOT(110)}<div><h1>Chào bé! Mình là Pixi 👋</h1><p>Cùng học <b>Figma</b> từ <b>cực dễ</b> đến <b>siêu nâng cao</b> (Auto Layout, Figma Make, 3D…). Mỗi bước mình khoanh <b style="background:#FF3B6B;padding:0 6px;border-radius:6px">đỏ</b> đúng nút bé cần bấm, có hình kết quả và bài tập luyện!</p><a class="cta" href="#m1-1">▶ Bắt đầu học</a> <a class="cta" style="background:#FFE9F0;color:#FF3B6B;margin-left:6px" href="#explore">🔎 Xem nút nào làm gì</a></div></div>
+ <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>Tiến độ:</b> ${dn}/${tot} bước · ${MODS.filter(m=>P.quiz[m.id]!==undefined).length}/${MODS.length} quiz · ${MODS.filter(m=>P.ex[m.id]).length}/${MODS.length} bài tập <span style="color:var(--mut);font-size:14px;margin-left:auto">Dữ liệu lưu ngay trên trình duyệt này.</span></div>
+ <h2 class="sub">🗺️ Bản đồ các Đảo</h2><div class="map">${MODS.map((m,i)=>{const d=doneCount(m),n=m.steps.length;const nxt=Math.min(n,d+1);
+ return `<div class="isl" style="--c:${m.col}"><div class="num">${i+1}</div><div class="ic">${m.ico}</div><h3>${m.name}</h3><p>${m.sub}</p><div class="pbar"><i style="width:${d/n*100}%"></i></div><small style="font-weight:800">${d}/${n} bước</small>
+ <div class="chips"><a class="chip" href="#${m.id}-${nxt}">${d?"Tiếp tục":"Vào học"}</a><a class="chip ${P.quiz[m.id]!==undefined?"ok":""}" href="#${m.id}-quiz">Quiz${P.quiz[m.id]!==undefined?" ✓":""}</a><a class="chip ${P.ex[m.id]?"ok":""}" href="#${m.id}-ex">Bài tập${P.ex[m.id]?" ✓":""}</a></div></div>`}).join("")}</div>
+ <p style="color:var(--mut);font-size:13px;margin-top:20px">Giao diện Figma trong app là <b>bản mô phỏng minh hoạ</b> để dễ khoanh nút. Figma cập nhật liên tục nên vị trí/tên nút thật có thể hơi khác một chút – nhưng ý nghĩa vẫn y hệt. Mẹo: Ctrl (Windows) = ⌘ Cmd (Mac).</p>`}
+
+function stageHTML(){return `<div class="stagebar"><button class="b g" id="zbtn" style="padding:5px 12px;font-size:13px">🔍 Phóng to chỗ khoanh</button><small>Bấm vào vòng đỏ để làm bước đó · bấm nút khác để xem nó làm gì</small></div><div class="stage" id="stage"><div class="fig" id="fig"></div></div><div id="info"><small>ℹ️ Bấm vào bất kỳ nút nào trong hình để biết nó làm gì.</small></div>`}
+function bindStage(){stage=$("#stage");fig=$("#fig");sizeStage();try{new ResizeObserver(sizeStage).observe(stage)}catch(e){}
+ fig.addEventListener("click",ev=>{const t=ev.target.closest("[data-t]");if(!t)return;const id=t.dataset.t;
+  if(mode==="lesson"&&cur&&cur.i<cur.step.clicks.length){const want=cur.step.clicks[cur.i][0],el=findT(want);if(el&&el.contains(ev.target)){advance();return}}
+  showInfo(id)});
+ const zb=$("#zbtn");if(zb){zb.onclick=()=>{zoomOn=!zoomOn;zb.textContent=zoomOn?"🔎 Thu nhỏ":"🔍 Phóng to chỗ khoanh";placeRing()}}}
+function showInfo(id){const b=BTN[id];$("#info").innerHTML=b?`<b>👉 ${b[0]}</b> — ${b[1]}${b[2]?` <span class="k">${b[2]}</span>`:""}`:`<small>Phần này chỉ để trang trí nhé.</small>`}
+
+function vLesson(app,mid,idx){const m=MODS.find(x=>x.id===mid);if(!m)return vHome(app);const st=m.steps[idx-1];if(!st)return vHome(app);mode="lesson";
+ zoomOn=window.innerWidth<720;
+ const dots=m.steps.map((_,i)=>`<a href="#${mid}-${i+1}" class="${i+1===idx?"on":P.steps[mid+"-"+(i+1)]?"ok":""}">${i+1}</a>`).join("");
+ const next=idx<m.steps.length?`#${mid}-${idx+1}`:`#${mid}-quiz`;
+ app.innerHTML=`<div class="lesson"><div class="lleft"><div class="crumb"><a href="#home" style="color:inherit">🗺️</a> › <span>${m.ico} ${m.name}</span> › Bước ${idx}/${m.steps.length}<div class="dots">${dots}</div></div>
+ <div class="say">${MASCOT(58)}<div class="bub"><h2>${st.t}</h2><div>${st.say}</div></div></div>
+ <div class="card"><h4>👆 Bé bấm lần lượt:</h4><ol class="how" id="how"></ol></div>
+ ${st.keys&&st.keys.length?`<div class="card"><h4>⌨️ Phím tắt nên nhớ</h4><div class="keys">${st.keys.map(k=>`<span class="k">${k[0]}<small>${k[1]}</small></span>`).join("")}</div></div>`:""}
+ <div class="tip">💡 ${st.tip}</div>
+ <div class="btns"><button class="b g" id="auto">✋ Làm giúp mình bước này</button><button class="b g" id="redo">↺ Làm lại</button></div></div>
+ <div class="lright">${stageHTML()}<div class="card"><h4>🎁 Kết quả bé sẽ thấy (Output)</h4><div class="outc"><div><div class="lab">TRƯỚC</div><div class="pane">${outHTML(st.out.b)}</div></div><div class="arr">➜</div><div><div class="lab">SAU</div><div class="pane">${outHTML(st.out.a)}</div></div></div><div class="cap">${st.out.cap}</div></div>
+ <div class="btns" style="justify-content:space-between">${idx>1?`<a class="b g" href="#${mid}-${idx-1}">← Bước trước</a>`:`<a class="b g" href="#home">← Bản đồ</a>`}<a class="b ok" id="nextb" href="${next}">${idx<m.steps.length?"Bước tiếp →":"Làm quiz ✏️"}</a></div></div></div>`;
+ bindStage();cur={mid,idx,step:st,i:0,key:mid+"-"+idx};
+ S={...DEF_S};patchS(st.s0);if(st.s0&&st.s0.scene===undefined){}
+ mountFig();applyS();howRender();
+ $("#auto").onclick=()=>{if(cur.i<st.clicks.length)advance()};
+ $("#redo").onclick=()=>{cur.i=0;S={...DEF_S};patchS(st.s0);mountFig();applyS();howRender()}}
+function howRender(){const st=cur.step;$("#how").innerHTML=st.clicks.map((c,i)=>`<li class="${i<cur.i?"dn":i===cur.i?"cur":""}"><b class="n">${i<cur.i?"✓":i+1}</b><span>${c[1]}</span></li>`).join("")+(cur.i>=st.clicks.length?`<li class="dn"><b class="n">🎉</b><span>Xong bước này rồi! ${P.steps[cur.key]?"":"+10 ⭐"}</span></li>`:"")}
+function advance(){const st=cur.step,c=st.clicks[cur.i];patchS(c[2]);cur.i++;
+ if(cur.i>=st.clicks.length&&!P.steps[cur.key]){P.steps[cur.key]=1;addXP(10);confetti();toast("🎉 Giỏi quá! +10 ⭐")}
+ else if(cur.i>=st.clicks.length){confetti()}
+ applyS();howRender();const b=BTN[c[0]];if(b)showInfo(c[0])}
+
+function vExplore(app){mode="explore";zoomOn=false;S={...DEF_S,scene:"shapes",sel:"rect"};
+ app.innerHTML=`<h2 class="sub">🔎 Khám phá giao diện: bấm vào BẤT KỲ nút nào để biết nó làm gì</h2>
+ <div class="btns" style="margin:0 0 8px" id="exb"></div>${stageHTML()}`;
+ const sets=[["🎨 Design (chọn hình)",{ui:"design",scene:"rect",ov:null,rt:"design",lt:"file"}],["🔤 Chọn chữ",{ui:"design",scene:"text",sel:"text",ov:null}],["📐 Auto layout",{ui:"design",scene:"alA",sel:"al",ov:null}],["🧩 Component",{ui:"design",scene:"comp",ov:null}],["🎬 Prototype",{ui:"design",scene:"protoA",rt:"proto",sel:"frame",ov:null}],["🎨 Bảng màu",{ui:"design",scene:"rect",ov:"colorpick"}],["✨ Effects",{ui:"design",scene:"rect",ov:"fx-menu"}],["🧰 Shape",{ui:"design",ov:"shape-menu"}],["📤 Share",{ui:"design",ov:"share-modal"}],["🎛 Variables",{ui:"design",scene:"light",sel:"none",ov:"var-modal",dark:1}],["🏠 Trang chủ",{ui:"home",ov:"create-menu"}],["🤖 Make",{ui:"make",scene:"mk2",chat:3,ov:null}]];
+ $("#exb").innerHTML=sets.map((s,i)=>`<button class="b g" data-i="${i}" style="padding:5px 12px;font-size:13px">${s[0]}</button>`).join("");
+ bindStage();sizeStage();
+ $("#exb").onclick=e=>{const b=e.target.closest("button");if(!b)return;S={...DEF_S};patchS(sets[+b.dataset.i][1]);mountFig();applyS()};
+ S={...DEF_S};patchS(sets[0][1]);mountFig();applyS();
+ const lst=Object.entries(BTN).map(([k,v])=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}${v[2]?` <span class="k">${v[2]}</span>`:""}</td></tr>`).join("");
+ app.insertAdjacentHTML("beforeend",`<h2 class="sub">📖 Từ điển nút (${Object.keys(BTN).length} nút)</h2><table class="kt">${lst}</table>`)}
+
+function vKeys(app){app.innerHTML=`<h2 class="sub">⌨️ Sổ tay phím tắt (Ctrl = ⌘ Cmd trên Mac)</h2><div class="map">${KEYS.map(([t,l])=>`<div class="card"><h4>${t}</h4><table class="kt">${l.map(k=>`<tr><td><span class="k">${k[0]}</span></td><td>${k[1]}</td></tr>`).join("")}</table></div>`).join("")}</div>`}
+
+function vQuiz(app,mid){const m=MODS.find(x=>x.id===mid);let qi=0,score=0;
+ const draw=()=>{if(qi>=m.quiz.length){const first=P.quiz[mid]===undefined;if(first||score>P.quiz[mid]){const gain=(score-(P.quiz[mid]||0))*20;P.quiz[mid]=score;addXP(gain)}saveP();if(score===m.quiz.length)confetti();
+  app.innerHTML=`<div class="q" style="text-align:center">${MASCOT(90)}<h3>${score===m.quiz.length?"Tuyệt vời! Bé đúng hết 🎉":"Bé đúng "+score+"/"+m.quiz.length}</h3><p>${score===m.quiz.length?"Giờ làm bài tập nhé!":"Không sao, xem lại bài rồi làm lại cũng được."}</p><div class="btns" style="justify-content:center"><a class="b g" href="#${mid}-1">Xem lại bài</a><a class="b" href="#${mid}-quiz" onclick="setTimeout(render,0)">Làm lại</a><a class="b ok" href="#${mid}-ex">Làm bài tập →</a></div></div>`;return}
+  const q=m.quiz[qi];app.innerHTML=`<div class="q"><div class="crumb">${m.ico} ${m.name} · Quiz ${qi+1}/${m.quiz.length}</div><h3 style="margin-top:8px">${q.q}</h3>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}<div id="qr"></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.dataset.done)return;const ok=+b.dataset.i===q.a;app.querySelectorAll(".opt").forEach(x=>{x.dataset.done=1;if(+x.dataset.i===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");else score++;
+   $("#qr").innerHTML=`<p style="font-weight:800">${ok?"✅ Đúng rồi!":"❌ Chưa đúng."} ${q.w}</p><button class="b" id="nq">${qi+1<m.quiz.length?"Câu tiếp →":"Xem kết quả"}</button>`;$("#nq").onclick=()=>{qi++;draw()}})};
+ draw()}
+
+function vEx(app,mid){const m=MODS.find(x=>x.id===mid),ex=m.ex;P.ck[mid]=P.ck[mid]||[];
+ app.innerHTML=`<div class="crumb">${m.ico} ${m.name} · Bài tập</div><div class="exgrid"><div><h2 class="sub" style="margin-top:8px">🏋️ Đề bài</h2><div class="card" style="font-weight:700;font-size:18px">${ex.goal}</div>
+ <h4 class="bal" style="font-size:18px;margin:10px 0 4px">Các bước gợi ý (tick khi làm xong)</h4>${ex.steps.map((s,i)=>`<label class="ck"><input type="checkbox" data-i="${i}" ${P.ck[mid][i]?"checked":""}> ${s}</label>`).join("")}
+ <details class="card"><summary style="font-weight:800;cursor:pointer">💡 Cần gợi ý?</summary><p>${ex.hint}</p></details>
+ <div class="tip">🌶️ Thử thách thêm: ${ex.bonus}</div>
+ <div class="btns"><button class="b ok" id="exd">${P.ex[mid]?"Đã hoàn thành ✓":"Mình làm xong rồi! (+50 ⭐)"}</button><a class="b g" href="#${mid}-${m.steps.length}">← Xem lại bài</a>${MODS[MODS.indexOf(m)+1]?`<a class="b" href="#${MODS[MODS.indexOf(m)+1].id}-1">Đảo tiếp theo →</a>`:`<a class="b" href="#final">Dự án cuối →</a>`}</div></div>
+ <div><h2 class="sub" style="margin-top:8px">🎯 Kết quả mong muốn</h2><div class="outc" style="grid-template-columns:1fr"><div class="pane" style="aspect-ratio:5/5">${outHTML(ex.res)}</div></div><p class="cap">Của bé không cần giống hệt, miễn đủ các ý chính nhé!</p></div></div>`;
+ app.querySelectorAll(".ck input").forEach(c=>c.onchange=()=>{P.ck[mid][+c.dataset.i]=c.checked;saveP()});
+ $("#exd").onclick=()=>{if(!P.ex[mid]){P.ex[mid]=1;addXP(50);confetti();toast("🏆 Hoàn thành bài tập! +50 ⭐");$("#exd").textContent="Đã hoàn thành ✓"}}}
+
+function vFinal(app){app.innerHTML=`<div class="hero">${MASCOT(100)}<div><h1>🏆 ${FINAL.name}</h1><p>Gộp mọi thứ đã học thành một sản phẩm thật. Làm xong bé có thể cho bạn bè xem link!</p></div></div><div class="exgrid"><div>${FINAL.steps.map((s,i)=>`<label class="ck"><input type="checkbox" data-i="${i}" ${(P.ck.final||[])[i]?"checked":""}> <span><b>${i+1}.</b> ${s}</span></label>`).join("")}<div class="btns"><button class="b ok" id="fd">${P.ex.final?"Đã xong ✓":"Hoàn thành dự án! (+150 ⭐)"}</button></div></div><div><div class="pane" style="background:#EDEDED;border-radius:16px;overflow:hidden;aspect-ratio:5/5">${outHTML(FINAL.res)}</div><p class="cap">Mục tiêu: một thẻ sản phẩm đẹp, nút là component, có dark mode và bấm được.</p></div></div>`;
+ app.querySelectorAll(".ck input").forEach(c=>c.onchange=()=>{P.ck.final=P.ck.final||[];P.ck.final[+c.dataset.i]=c.checked;saveP()});
+ $("#fd").onclick=()=>{if(!P.ex.final){P.ex.final=1;addXP(150);confetti();$("#fd").textContent="Đã xong ✓"}}}
+
+render();
+</script>
+</body>
+</html>
